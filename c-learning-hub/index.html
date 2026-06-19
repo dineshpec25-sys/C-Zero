@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C-Zero: Master C Programming from Scratch</title>
+  <meta name="description" content="An interactive, beginner-friendly hub to learn C programming with checklist progress trackers, compilers, memory visualizers, and Pomodoro focus timers.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Dashboard Header -->
+    <header>
+      <div class="logo-section">
+        <div class="logo-icon">C</div>
+        <div class="logo-text">
+          <h1>C-ZERO</h1>
+          <p>Beginner's Learning Hub</p>
+        </div>
+      </div>
+
+      <!-- User Stats Dashboard Indicators -->
+      <div class="header-stats">
+        <div class="stat-item">
+          <span class="stat-value" id="stat-focus-time">0m</span>
+          <span class="stat-label">Time Focused</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="stat-sessions">0</span>
+          <span class="stat-label">Pomodoros</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="stat-topics">0/20</span>
+          <span class="stat-label">Subtopics Completed</span>
+        </div>
+        
+        <!-- Overall Progress Radial SVG Indicator -->
+        <div class="progress-container">
+          <div class="progress-text">
+            <span class="stat-label">Total Progress</span>
+            <span class="progress-pct">0%</span>
+          </div>
+          <div class="progress-radial">
+            <svg width="44" height="44">
+              <circle class="bg" cx="22" cy="22" r="20" />
+              <circle class="bar" cx="22" cy="22" r="20" stroke-dasharray="125.6" stroke-dashoffset="125.6" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace Grid -->
+    <div class="workspace-grid">
+      
+      <!-- Sidebar Curriculum Checklist -->
+      <aside class="sidebar">
+        <div style="text-align: center; margin-bottom: 1.5rem; margin-top: 0.5rem;">
+          <img src="c_learning_mascot.png" alt="C-Zero Mascot" style="width: 110px; height: 110px; border-radius: 16px; box-shadow: 0 8px 24px rgba(6, 182, 212, 0.25); border: 2px solid rgba(6, 182, 212, 0.4); object-fit: cover;">
+        </div>
+        <div class="sidebar-title">C Curriculum Roadmap</div>
+        <!-- Collapsible Module Accordions will be rendered dynamically by app.js -->
+        <div class="module-accordion" id="module-loading-placeholder">
+          <div class="module-header">
+            <span class="module-title">Loading Curriculum Roadmap...</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Study Workspace -->
+      <main class="content-area">
+        
+        <!-- Workspace Banner -->
+        <section class="workspace-banner">
+          <div class="active-topic-info">
+            <p id="active-topic-module">Module</p>
+            <h2 id="active-topic-title">Loading Topic...</h2>
+          </div>
+
+          <!-- Status Dropdown Select -->
+          <div class="status-dropdown">
+            <label for="subtopic-status-select" class="stat-label" style="margin-right: 0.5rem; font-weight: 700;">Status:</label>
+            <select id="subtopic-status-select" class="status-select">
+              <option value="not_started">Not Started</option>
+              <option value="in_progress">In Progress</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Navigation Tabs -->
+        <nav class="tab-navigation">
+          <button class="tab-btn active" data-tab="guide">Concept Guide</button>
+          <button class="tab-btn" data-tab="summary">Summary Sheet</button>
+          <button class="tab-btn" data-tab="review">Industrial Review</button>
+          <button class="tab-btn" data-tab="compiler">C Compiler Sandbox</button>
+        </nav>
+
+        <!-- Tab Content Workspace -->
+        <section class="tab-content">
+          
+          <!-- Guide Tab -->
+          <div class="tab-panel active" id="panel-guide">
+            <div class="markdown-body">
+              <p>Select a topic from the curriculum roadmap to begin studying.</p>
+            </div>
+          </div>
+
+          <!-- Summary Tab -->
+          <div class="tab-panel" id="panel-summary">
+            <p>Summary sheets display key definitions and bullet points.</p>
+          </div>
+
+          <!-- Industrial Review Tab -->
+          <div class="tab-panel" id="panel-review">
+            <p>Industrial reviews present security guides, standards (e.g. MISRA C), and best practice code snippets.</p>
+          </div>
+
+          <!-- Compiler Tab -->
+          <div class="tab-panel" id="panel-compiler">
+            <div class="compiler-workspace">
+              
+              <!-- Code Editor Pane -->
+              <div class="editor-panel">
+                <div class="panel-header">
+                  <span>main.c</span>
+                  <div class="run-actions">
+                    <button class="btn btn-primary" id="btn-compile-run">Compile & Run</button>
+                  </div>
+                </div>
+                <div class="editor-wrapper">
+                  <div class="editor-lines" id="editor-line-numbers">1</div>
+                  <textarea class="code-textarea" id="editor-textarea" spellcheck="false" placeholder="// Write C code here..."></textarea>
+                </div>
+              </div>
+
+              <!-- Output Pane (Console + Virtual Memory) -->
+              <div class="console-panel">
+                
+                <!-- Terminal screen -->
+                <div class="console-terminal">
+                  <div class="terminal-header">Stdout Output</div>
+                  <div class="terminal-body" id="terminal-screen">Process not executed yet. Click "Compile & Run".</div>
+                </div>
+
+                <!-- Input Stream Buffer -->
+                <div class="input-buffer-section">
+                  <label for="compiler-inputs">Scanf Input Buffer (Whitespace/Newlines separated list):</label>
+                  <input type="text" class="input-buffer-field" id="compiler-inputs" placeholder="Example: 21 99.5" />
+                </div>
+
+                <!-- Virtual Memory Stack/Heap Vis -->
+                <div class="visualizer-card">
+                  <div class="panel-header" style="padding: 0; background: transparent; border-bottom: none; margin-bottom: 0.5rem;">
+                    <span class="visualizer-title" style="margin: 0;">Virtual RAM Map (Stack & Heap)</span>
+                    <button class="btn btn-secondary" id="btn-clear-console" style="padding: 0.2rem 0.6rem; font-size: 0.7rem;">Clear Output</button>
+                  </div>
+                  
+                  <div class="visualizer-grid">
+                    
+                    <!-- Stack Visual Cells -->
+                    <div class="visualizer-section">
+                      <h5>Stack (Variables)</h5>
+                      <div class="memory-cells" id="memory-stack-cells">
+                        <div style="font-size:0.75rem; color:var(--text-dark);">Stack empty.</div>
+                      </div>
+                    </div>
+
+                    <!-- Heap Dynamic Cells -->
+                    <div class="visualizer-section">
+                      <h5>Heap Allocations</h5>
+                      <div class="memory-cells" id="memory-heap-cells">
+                        <div style="font-size:0.75rem; color:var(--text-dark);">Heap empty.</div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+
+    </div>
+
+    <!-- Floating Pomodoro Timer Widget -->
+    <div class="pomodoro-widget">
+      <div class="pomodoro-ring-wrapper">
+        <svg width="60" height="60">
+          <circle class="bg" cx="30" cy="30" r="26" />
+          <circle class="bar" cx="30" cy="30" r="26" stroke-dasharray="163.36" stroke-dashoffset="163.36" />
+        </svg>
+        <span class="pomodoro-time" id="pomodoro-clock-text">25:00</span>
+      </div>
+      <div class="pomodoro-details">
+        <span class="pomodoro-label" id="pomodoro-mode-label">Work Session</span>
+        <div class="pomodoro-controls">
+          <button class="pomo-btn" id="pomo-play-btn" title="Start Timer">&#9658;</button>
+          <button class="pomo-btn" id="pomo-reset-btn" title="Reset Timer">&#8635;</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Javascript scripts imports -->
+  <script src="curriculum.js"></script>
+  <script src="interpreter.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
